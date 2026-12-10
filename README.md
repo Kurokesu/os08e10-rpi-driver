@@ -57,16 +57,16 @@ Make two changes:
 
 1. Find `camera_auto_detect` near the top and set it to `0`:
 
-```ini
-camera_auto_detect=0
-```
+   ```ini
+   camera_auto_detect=0
+   ```
 
 2. Add `dtoverlay=os08e10` under the `[all]` section at the bottom of the file:
 
-```ini
-[all]
-dtoverlay=os08e10
-```
+   ```ini
+   [all]
+   dtoverlay=os08e10
+   ```
 
 *If camera is connected to cam0 port, use `dtoverlay=os08e10,cam0` instead. See [cam0](#cam0).*
 
@@ -86,7 +86,7 @@ rpicam-hello --list-cameras
 
 Expected output (varies by link frequency and lane configuration):
 
-```
+```text
 Available cameras
 -----------------
 0 : os08e10 [3840x2160 12-bit] (/base/axi/pcie@1000120000/rp1/i2c@70000/os08e10@3c)
@@ -110,7 +110,7 @@ rpicam-still -o test.jpg
 `os08e10` overlay supports comma-separated options to override defaults:
 
 | option | description | default |
-|--------|-------------|---------|
+| --- | --- | --- |
 | [`cam0`](#cam0) | Use cam0 port instead of cam1 | cam1 |
 | [`4lane`](#4lane) | Use 4-lane MIPI CSI-2 (if wired) | 2 lanes |
 | [`link-frequency=<Hz>`](#link-frequency) | Set MIPI CSI-2 link frequency (Hz) | 726000000 |
@@ -148,7 +148,7 @@ dtoverlay=os08e10,link-frequency=369000000
 #### Output formats
 
 | Link frequency | Data rate / lane | Lanes | Bit depth | Width | Height | Max FPS |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | **4K UHD 2160p (full resolution)** | | | | | | |
 | 369 MHz | 738 Mbps | 2 | 10 | 3840 | 2160 | 15 fps |
 | 369 MHz | 738 Mbps | 2 | 12 | 3840 | 2160 | 7.5 fps |
@@ -166,6 +166,7 @@ dtoverlay=os08e10,link-frequency=369000000
 
 > [!TIP]
 > Options can be combined. Example (cam0, 4-lane, 369 MHz):
+>
 > ```ini
 > dtoverlay=os08e10,cam0,4lane,link-frequency=369000000
 > ```
