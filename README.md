@@ -13,9 +13,9 @@ Raspberry Pi kernel driver for OmniVision OS08E10, an 8 MP rolling shutter 1/1.8
 - 10-bit and 12-bit RAW output
 - 3840×2160 @ 30 fps (10-bit and 12-bit, 4-lane)
 
-![Kurokesu camera modules connected to a Raspberry Pi 5](https://raw.githubusercontent.com/Kurokesu/os08e10-rpi-driver/main/docs/kurokesu-on-pi.jpg)
+![Kurokesu camera modules connected to a Raspberry Pi 5.](https://raw.githubusercontent.com/Kurokesu/os08e10-rpi-driver/main/docs/kurokesu-on-pi.jpg)
 
-*OS08E10 camera modules are available at [kurokesu.com](https://www.kurokesu.com/item/CAM-CSI)*
+*OS08E10 camera modules are available at [kurokesu.com](https://www.kurokesu.com/item/0810-CSI)*
 
 ## Install
 
