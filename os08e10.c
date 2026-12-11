@@ -1406,9 +1406,10 @@ static int os08e10_init_controls(struct os08e10 *os08e10)
 		ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
 	ret = v4l2_fwnode_device_parse(&client->dev, &props);
-	if (!ret)
-		v4l2_ctrl_new_fwnode_properties(ctrl_hdlr, &os08e10_ctrl_ops,
-						&props);
+	if (ret)
+		goto error;
+
+	v4l2_ctrl_new_fwnode_properties(ctrl_hdlr, &os08e10_ctrl_ops, &props);
 
 	if (ctrl_hdlr->error) {
 		ret = ctrl_hdlr->error;
