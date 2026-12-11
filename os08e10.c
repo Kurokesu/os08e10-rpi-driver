@@ -1218,8 +1218,7 @@ static int os08e10_disable_streams(struct v4l2_subdev *sd,
 
 static int os08e10_power_on(struct device *dev)
 {
-	struct i2c_client *client = to_i2c_client(dev);
-	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	struct v4l2_subdev *sd = dev_get_drvdata(dev);
 	struct os08e10 *os08e10 = to_os08e10(sd);
 	unsigned int i;
 	int ret;
@@ -1257,8 +1256,7 @@ reg_off:
 
 static int os08e10_power_off(struct device *dev)
 {
-	struct i2c_client *client = to_i2c_client(dev);
-	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	struct v4l2_subdev *sd = dev_get_drvdata(dev);
 	struct os08e10 *os08e10 = to_os08e10(sd);
 
 	gpiod_set_value_cansleep(os08e10->hw_config.gpio_reset, 1);
