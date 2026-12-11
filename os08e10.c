@@ -1140,13 +1140,13 @@ static int os08e10_enable_streams(struct v4l2_subdev *sd,
 
 	ret = os08e10_soft_reset(os08e10);
 	if (ret < 0) {
-		dev_err(dev, "%s failed to reset\n", __func__);
+		dev_err(dev, "failed to reset\n");
 		goto err_rpm_put;
 	}
 
 	ret = os08e10_pll_configure(os08e10);
 	if (ret < 0) {
-		dev_err(dev, "%s failed to configure pll settings\n", __func__);
+		dev_err(dev, "failed to configure pll settings\n");
 		goto err_rpm_put;
 	}
 
@@ -1154,7 +1154,7 @@ static int os08e10_enable_streams(struct v4l2_subdev *sd,
 	ret = os08e10_write_regs(os08e10, os08e10_regs_common,
 				 ARRAY_SIZE(os08e10_regs_common), NULL);
 	if (ret < 0) {
-		dev_err(dev, "%s failed to set common settings\n", __func__);
+		dev_err(dev, "failed to set common settings\n");
 		goto err_rpm_put;
 	}
 
@@ -1162,14 +1162,13 @@ static int os08e10_enable_streams(struct v4l2_subdev *sd,
 	mode = os08e10_state_get_mode(os08e10, state);
 	ret = os08e10_reg_seq_write(os08e10, &mode->reg_sequence, NULL);
 	if (ret < 0) {
-		dev_err(dev, "%s failed to set frame format\n", __func__);
+		dev_err(dev, "failed to set frame format\n");
 		goto err_rpm_put;
 	}
 
 	ret = os08e10_mipi_configure(os08e10);
 	if (ret < 0) {
-		dev_err(dev, "%s failed to configure mipi settings\n",
-			__func__);
+		dev_err(dev, "failed to configure mipi settings\n");
 		goto err_rpm_put;
 	}
 
@@ -1206,7 +1205,7 @@ static int os08e10_disable_streams(struct v4l2_subdev *sd,
 	ret = os08e10_write(os08e10, OS08E10_REG_SOFT_AUTO_RELEASE_EN,
 			    OS08E10_RESET_ALL, NULL);
 	if (ret < 0)
-		dev_err(dev, "%s failed to stop streaming\n", __func__);
+		dev_err(dev, "failed to stop streaming\n");
 
 	__v4l2_ctrl_grab(os08e10->vflip, false);
 	__v4l2_ctrl_grab(os08e10->hflip, false);
@@ -1229,15 +1228,14 @@ static int os08e10_power_on(struct device *dev)
 	for (i = 0; i < OS08E10_NUM_SUPPLIES; i++) {
 		ret = regulator_enable(os08e10->hw_config.supplies[i].consumer);
 		if (ret) {
-			dev_err(dev, "%s: failed to enable regulators\n",
-				__func__);
+			dev_err(dev, "failed to enable regulators\n");
 			goto reg_off;
 		}
 	}
 
 	ret = clk_prepare_enable(os08e10->hw_config.extclk);
 	if (ret) {
-		dev_err(dev, "%s: failed to enable clock\n", __func__);
+		dev_err(dev, "failed to enable clock\n");
 		goto reg_off;
 	}
 
@@ -1416,8 +1414,7 @@ static int os08e10_init_controls(struct os08e10 *os08e10)
 
 	if (ctrl_hdlr->error) {
 		ret = ctrl_hdlr->error;
-		dev_err(&client->dev, "%s control init failed (%d)\n", __func__,
-			ret);
+		dev_err(&client->dev, "control init failed (%d)\n", ret);
 		goto error;
 	}
 
