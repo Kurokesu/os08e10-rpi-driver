@@ -1555,19 +1555,19 @@ static int os08e10_probe(struct i2c_client *client)
 	if (ret)
 		return ret;
 
+	ret = os08e10_identify_module(os08e10);
+	if (ret)
+		goto error_power_off;
+
 	pm_runtime_set_active(os08e10->dev);
 	pm_runtime_get_noresume(os08e10->dev);
 	pm_runtime_enable(os08e10->dev);
 	pm_runtime_set_autosuspend_delay(os08e10->dev, 1000);
 	pm_runtime_use_autosuspend(os08e10->dev);
 
-	ret = os08e10_identify_module(os08e10);
-	if (ret)
-		goto error_power_off;
-
 	ret = os08e10_init_controls(os08e10);
 	if (ret)
-		goto error_power_off;
+		goto error_pm;
 
 	os08e10->sd.internal_ops = &os08e10_internal_ops;
 	os08e10->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE |
@@ -1613,9 +1613,12 @@ error_media_entity:
 error_handler_free:
 	os08e10_free_controls(os08e10);
 
-error_power_off:
+error_pm:
 	pm_runtime_disable(os08e10->dev);
 	pm_runtime_put_noidle(os08e10->dev);
+	pm_runtime_set_suspended(os08e10->dev);
+
+error_power_off:
 	os08e10_power_off(os08e10->dev);
 
 	return ret;
