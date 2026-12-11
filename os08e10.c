@@ -1576,22 +1576,23 @@ static int os08e10_probe(struct i2c_client *client)
 	ret = media_entity_pads_init(&os08e10->sd.entity, NUM_PADS,
 				     os08e10->pad);
 	if (ret) {
-		dev_err(os08e10->dev, "failed to init entity pads: %d\n", ret);
+		dev_err_probe(os08e10->dev, ret,
+			      "failed to init entity pads\n");
 		goto error_handler_free;
 	}
 
 	os08e10->sd.state_lock = os08e10->ctrl_handler.lock;
 	ret = v4l2_subdev_init_finalize(&os08e10->sd);
 	if (ret) {
-		dev_err(os08e10->dev, "failed to finalize subdev init: %d\n",
-			ret);
+		dev_err_probe(os08e10->dev, ret,
+			      "failed to finalize subdev init\n");
 		goto error_media_entity;
 	}
 
 	ret = v4l2_async_register_subdev_sensor(&os08e10->sd);
 	if (ret < 0) {
-		dev_err(os08e10->dev,
-			"failed to register sensor sub-device: %d\n", ret);
+		dev_err_probe(os08e10->dev, ret,
+			      "failed to register sensor sub-device\n");
 		goto error_subdev_cleanup;
 	}
 
