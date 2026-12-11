@@ -1281,7 +1281,7 @@ static int os08e10_identify_module(struct os08e10 *os08e10)
 
 	if (reg_val != OS08E10_CHIP_ID)
 		return dev_err_probe(os08e10->dev, -EIO,
-				     "Invalid chip id: 0x%x\n", reg_val);
+				     "invalid chip id: 0x%x\n", reg_val);
 
 	dev_info(os08e10->dev, "Success reading chip id: 0x%x\n", reg_val);
 
@@ -1414,7 +1414,7 @@ static int os08e10_init_controls(struct os08e10 *os08e10)
 
 	if (ctrl_hdlr->error) {
 		ret = ctrl_hdlr->error;
-		dev_err(&client->dev, "control init failed (%d)\n", ret);
+		dev_err(&client->dev, "failed to init controls: %d\n", ret);
 		goto error;
 	}
 
