@@ -1283,7 +1283,7 @@ static int os08e10_identify_module(struct os08e10 *os08e10)
 		return dev_err_probe(os08e10->dev, -EIO,
 				     "invalid chip id: 0x%x\n", reg_val);
 
-	dev_info(os08e10->dev, "Success reading chip id: 0x%x\n", reg_val);
+	dev_info(os08e10->dev, "detected chip id 0x%x\n", reg_val);
 
 	return ret;
 }
@@ -1509,9 +1509,9 @@ static int os08e10_parse_hw_config(struct os08e10 *os08e10)
 
 	os08e10->pll_config = &os08e10_pll_configs[i];
 
-	dev_info(dev, "extclk: %luHz, link: %lluHz, lanes: %u\n",
-		 extclk_frequency, ep_cfg.link_frequencies[0],
-		 hw_config->num_data_lanes);
+	dev_dbg(dev, "extclk: %luHz, link: %lluHz, lanes: %u\n",
+		extclk_frequency, ep_cfg.link_frequencies[0],
+		hw_config->num_data_lanes);
 
 	ret = 0;
 
